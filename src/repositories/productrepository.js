@@ -20,7 +20,6 @@ function update(id, data) {
   Object.assign(product, data);
   return product;
 }
-
 function remove(id) {
     const index = products.findIndex(p => p.id === id);
     if (index === -1) return null;

@@ -1,11 +1,10 @@
-const productRepository = require('../repositories/productRepository');
+const productRepository = require('../repositories/productrepository');
 
 function getAllProducts() {
     return productRepository.findAll();
 }
 function getProductById(id) {   
     return productRepository.findById(parseInt(id));
-
 }
  function createProduct(product) {
     return productRepository.create(product);

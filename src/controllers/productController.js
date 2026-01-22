@@ -18,7 +18,7 @@ function createProduct(req, res) {
 function updateProduct(req, res) {
     const updated = productService.updateProduct(parseInt(req.params.id), req.body);
     if (!updated) {
-      return res.status(404).json({ error: "Produto não encontrado" });
+      return res.status(404).json({ error: "Produto atualizado com sucesso" });
     }
     res.json(updated);
 }
@@ -29,9 +29,6 @@ function deleteProduct(req, res) {
   }
   res.json({ message: "Produto removido com sucesso" });
 }
-
-
-
 module.exports = {
     listProducts,
     getProduct,
