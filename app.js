@@ -10,6 +10,10 @@ app.use(express.json());
 
 router.get('/', productController.listProducts);
 router.get('/:id', productController.getProduct);
+router.post('/', productController.createProduct);
+router.put('/:id', productController.updateProduct);
+router.delete('/:id', productController.deleteProduct);
+
 
 app.use('/api/products', router);
 

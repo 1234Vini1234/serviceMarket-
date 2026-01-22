@@ -10,9 +10,33 @@ function getProduct(req, res) {
     return res.status(404).json({ message: 'Product not found' });
  }
  res.status(200).json(product);
-
 }
+function createProduct(req, res) {
+    const newProduct = productService.createProduct(req.body);
+    res.status(201).json(newProduct);
+}
+function updateProduct(req, res) {
+    const updated = productService.updateProduct(parseInt(req.params.id), req.body);
+    if (!updated) {
+      return res.status(404).json({ error: "Produto não encontrado" });
+    }
+    res.json(updated);
+}
+function deleteProduct(req, res) {
+  const deleted = productService.deleteProduct(parseInt(req.params.id));
+  if (!deleted) {
+    return res.status(404).json({ error: "Produto não encontrado" });
+  }
+  res.json({ message: "Produto removido com sucesso" });
+}
+
+
+
 module.exports = {
     listProducts,
-    getProduct
+    getProduct,
+    createProduct,
+    updateProduct,
+    deleteProduct
+
 };
